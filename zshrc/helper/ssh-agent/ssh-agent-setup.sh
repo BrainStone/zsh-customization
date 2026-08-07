@@ -73,7 +73,7 @@ else
 fi
 
 # Export to systemd user environment for GUI apps/IDEs if available
-if command -v systemctl >/dev/null 2>&1; then
+if systemctl --user show-environment >/dev/null 2>&1; then
 	systemctl --user set-environment SSH_AUTH_SOCK="$SSH_AUTH_SOCK"
 fi
 
