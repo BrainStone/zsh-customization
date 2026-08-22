@@ -101,3 +101,21 @@ make_shareable_video() {
 
 # Bitwarden CLI if the flatpak is installed
 (( ! ${+commands[bw]} && ${+commands[flatpak]} )) && flatpak info com.bitwarden.desktop &>/dev/null && alias bw='flatpak run --command=bw com.bitwarden.desktop'
+
+# JetBrains helpers
+_jetbrains_init() {
+    local tool_path tool
+
+    for tool_path in ~/.local/share/JetBrains/Toolbox/scripts/*(N-.*); do
+        tool="${tool_path:t}"
+
+        [[ "$tool" =~ '^[a-zA-Z0-9_-]+$' ]] || continue
+
+        eval "open_$tool() {
+            setsid ${(q)tool_path} \"\${1:-.}\" \"\${@:2}\" &>/dev/null
+        }"
+    done
+}
+
+_jetbrains_init
+unfunction _jetbrains_init
