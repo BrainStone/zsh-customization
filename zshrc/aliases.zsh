@@ -98,3 +98,6 @@ make_shareable_video() {
 		return 1
 	fi
 }
+
+# Bitwarden CLI if the flatpak is installed
+(( ! ${+commands[bw]} && ${+commands[flatpak]} )) && flatpak info com.bitwarden.desktop &>/dev/null && alias bw='flatpak run --command=bw com.bitwarden.desktop'
