@@ -4,5 +4,5 @@
 # Source the common shell script
 # shellcheck disable=SC1090
 if [ -f "${ZSH_CUSTOMIZATION_ZSHRC_BASE}/helper/ssh-agent/ssh-agent-setup.sh" ]; then
-	. "${ZSH_CUSTOMIZATION_ZSHRC_BASE}/helper/ssh-agent/ssh-agent-setup.sh"
+	source "${ZSH_CUSTOMIZATION_ZSHRC_BASE}/helper/ssh-agent/ssh-agent-setup.sh"
 fi
