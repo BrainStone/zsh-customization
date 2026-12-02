@@ -187,4 +187,8 @@ add-zsh-hook preexec window-title:preexec
   source "${ZSH_CUSTOMIZATION_ZSHRC_BASE}/p10k_config.zsh"
 
 # $PATH deduplication
-export PATH="$(perl -e 'print join(":", grep { not $seen{$_}++ } split(/:/, $ENV{PATH}))')"
+while (( $#path > 0 )) && [[ -z $path[-1] ]]; do
+  path[-1]=()
+done
+path=("${(@u)path}")
+export PATH
